@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vinicius Teixeira: automação industrial, CLP, IHM e coleta de dados</title>
+<meta name="description" content="Portfólio de Vinicius Teixeira: programas de CLP Siemens, Rockwell e SICK, telas de IHM, coleta de dados e projeto mecânico em CAD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="pular" href="#projetos">Ir para os projetos</a>
+
+<header class="topo">
+  <div class="intro">
+    <h1>Do programa do CLP ao dado na tela</h1>
+    <p>Sou Vinicius Teixeira, técnico em Eletroeletrônica e em Fabricação Mecânica. Programo CLP e IHM, levo os dados da máquina para dashboards e projeto peças em CAD.</p>
+    <p class="autor"><img src="img/vinicius.jpg" width="56" height="56" alt="Vinicius Teixeira"> <span>Campinas, SP. 5 anos no Sirius, o acelerador de partículas do CNPEM, e hoje analista de programação na área de automação industrial.</span></p>
+  </div>
+  <figure>
+    <img src="img/maquina.jpg" width="1800" height="1350" alt="Máquina de ensaio de tração montada na bancada, com CLP Micro850, fonte, driver e motor de passo, fuso e célula de carga">
+    <figcaption>Máquina de ensaio de tração com CLP Micro850, o primeiro projeto abaixo.</figcaption>
+  </figure>
+</header>
+
+<main id="projetos">
+
+<section class="linha" id="tracao">
+  <h2>Máquina de ensaio de tração</h2>
+  <div class="texto">
+    <p>A máquina puxa um corpo de prova até romper e registra a força e o deslocamento. A primeira versão era cara demais para construir, então o projeto foi refeito na horizontal, cerca de 75% menor.</p>
+    <h3>O que eu fiz</h3>
+    <ul>
+      <li>Programa do CLP Micro850 no CCW, com máquina de estados para referenciar o eixo e fazer o ensaio</li>
+      <li>Telas da IHM PanelView 800</li>
+      <li>Projeto mecânico em CAD</li>
+    </ul>
+    <h3>Resultado</h3>
+    <p>O protótipo foi testado com cabo e com nylon. Nos ensaios, o programa reconheceu a ruptura e parou a máquina. A comparação com ensaios normatizados ficou como próxima etapa.</p>
+    <p class="credito">Residência Tecnológica CPQD / PUCPR / SOFTEX. Relatório e compras com apoio da equipe.</p>
+    <p><a href="https://github.com/Viniciusvto/sistema-tracao-mecanica">Ver o programa no GitHub</a></p>
+  </div>
+  <div class="provas">
+    <figure><a href="img/cad.jpg"><img loading="lazy" src="img/cad.jpg" width="1300" height="866" alt="Modelo 3D da máquina de tração, com perfil de alumínio, fuso e motor"></a><figcaption>Projeto em CAD</figcaption></figure>
+    <div class="par">
+      <figure><a href="img/ihm.jpg"><img loading="lazy" src="img/ihm.jpg" width="796" height="477" alt="Tela da IHM com estado do ensaio, valor da força e comandos ligar, parar e zerar"></a><figcaption>IHM PanelView 800</figcaption></figure>
+      <figure><a href="img/supervisorio.jpg"><img loading="lazy" src="img/supervisorio.jpg" width="1400" height="648" alt="Supervisório com estado do ensaio e gráfico de força por deslocamento"></a><figcaption>Supervisório no Ignition</figcaption></figure>
+    </div>
+    <figure>
+<pre tabindex="0"><code>10: (* BUSCA HOME (RÁPIDO) *)
+    DIR_COMANDO := 0;
+    CMD_VELOCITY := TRUE;
+    IF NOT _IO_EM_DI_03 THEN  (* Bateu no sensor (NF) *)
+        CMD_VELOCITY := FALSE;
+        Step_Homing := 15;
+    END_IF;</code></pre>
+      <figcaption>Trecho do programa: o eixo procura a posição inicial antes do ensaio.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="linha" id="dashboard">
+  <h2>Dashboard de máquina com controlador SICK</h2>
+  <div class="texto">
+    <p>Quando uma máquina com controlador de segurança para, nem sempre fica claro qual proteção causou a parada. Este sistema lê os sinais do Flexi Soft e mostra a causa e o que fazer para rearmar.</p>
+    <h3>O que eu fiz</h3>
+    <ul>
+      <li>Leitura dos dados por Modbus TCP, em Python</li>
+      <li>API e página web com FastAPI</li>
+      <li>Histórico de paradas, com exportação em CSV</li>
+    </ul>
+    <h3>Dados obtidos</h3>
+    <ul>
+      <li>Estado da máquina, causa e tempo de parada</li>
+      <li>Disponibilidade e número de giros por sentido</li>
+      <li>Emergências, portas, travas e cortinas de luz</li>
+      <li>Inversor, contatores, freio e fins de curso</li>
+    </ul>
+    <h3>Resultado</h3>
+    <p>A leitura foi validada com o sistema ligado à máquina. Ele apenas monitora: não envia comando nenhum.</p>
+  </div>
+  <div class="provas">
+    <figure><a href="img/dashboard.jpg"><img loading="lazy" src="img/dashboard.jpg" width="1500" height="1074" alt="Dashboard mostrando a máquina parada por emergência, os indicadores e as condições de segurança"></a><figcaption>Captura de um teste com a máquina parada. A identificação dela foi removida.</figcaption></figure>
+  </div>
+</section>
+
+<section class="linha" id="seguranca">
+  <h2>Lógica de segurança no Flexi Soft Designer</h2>
+  <div class="texto">
+    <p>Lógica que criei para validar um projeto antes de ir para a máquina. Não é o programa de uma máquina em operação.</p>
+    <h3>Como funciona</h3>
+    <ul>
+      <li>A potência só é liberada com emergência, portas, cortina e inversor em ordem</li>
+      <li>Depois de uma parada, é preciso rearmar manualmente</li>
+      <li>O retorno do contator é conferido; se ele não responder, aparece erro</li>
+    </ul>
+  </div>
+  <div class="provas">
+    <figure><a href="img/logica.jpg"><img loading="lazy" src="img/logica.jpg" width="1600" height="590" alt="Blocos OR, AND, Reset e monitoramento de contator ligados no Flexi Soft Designer"></a><figcaption>Uma das páginas da lógica. Clique para ampliar.</figcaption></figure>
+  </div>
+</section>
+
+<section class="linha" id="rede">
+  <h2>Rede industrial separada por DMZ</h2>
+  <div class="texto">
+    <p>Laboratório de estudo no Cisco Packet Tracer. A pergunta era como entregar dados da fábrica à engenharia sem abrir acesso aos CLPs.</p>
+    <h3>O que eu fiz</h3>
+    <ul>
+      <li>Três redes: engenharia, DMZ e automação</li>
+      <li>NAT para a internet e listas de acesso (ACLs) nos dois roteadores</li>
+      <li>Um servidor na DMZ como único ponto de troca de dados</li>
+    </ul>
+    <h3>Resultado</h3>
+    <p>Nos testes, a engenharia consultou o servidor e foi bloqueada ao tentar chegar à automação, que ficou sem internet.</p>
+  </div>
+  <div class="provas">
+    <figure><a href="img/rede.jpg"><img loading="lazy" src="img/rede.jpg" width="1600" height="708" alt="Topologia com rede de engenharia, DMZ e rede de automação ligadas por dois roteadores"></a><figcaption>Topologia do laboratório. Clique para ampliar.</figcaption></figure>
+  </div>
+</section>
+
+<section class="linha curta" id="outros">
+  <h2>Outros trabalhos</h2>
+  <div class="texto">
+    <h3 id="valvula">Válvula esfera</h3>
+    <p>Modelagem 3D no Autodesk Inventor.</p>
+    <h3 id="janela">Janela automática com sensor de chuva</h3>
+    <p>Sistema com Arduino, em C++, que fecha a janela quando começa a chover. Foi meu trabalho de conclusão do técnico no COTUCA/Unicamp.</p>
+  </div>
+  <div class="provas">
+    <h3>Ferramentas que uso</h3>
+    <dl>
+      <dt>CLP</dt><dd>Siemens S7-1200/1500 no TIA Portal, Rockwell Micro850 no CCW, SICK Flexi Soft</dd>
+      <dt>IHM e supervisório</dt><dd>WinCC, PanelView 800, Delta, Ignition</dd>
+      <dt>Dados</dt><dd>Python, FastAPI, Modbus TCP, OPC UA, MQTT, Node-RED, MySQL, Power BI</dd>
+      <dt>Dispositivos</dt><dd>ESP32, Raspberry Pi, LoRa</dd>
+      <dt>Projeto mecânico</dt><dd>Inventor, AutoCAD, FreeCAD</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer><p>Vinicius Teixeira de Oliveira, Campinas, SP. <a href="https://github.com/Viniciusvto">GitHub</a></p></footer>
+</body>
+</html>
